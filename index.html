@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>HTML</title>
+  
+  <!-- HTML -->
+  
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <p><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:black;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+#intro{
+position:fixed;
+top:0;left:0;
+width:100%;height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10;
+}
+
+#intro button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+}
+
+#main{display:none;padding:20px;}
+
+img{
+width:80%;
+max-width:350px;
+border-radius:20px;
+margin:15px;
+box-shadow:0px 0px 20px rgba(255,0,90,0.5);
+}
+
+#typing{
+font-size:22px;
+margin-top:20px;
+min-height:80px;
+}
+
+/* Ring Box */
+#ringBox{
+display:none;
+margin-top:30px;
+font-size:80px;
+animation:openRing 2s forwards;
+}
+
+@keyframes openRing{
+0%{transform:scale(0) rotate(-90deg);opacity:0;}
+100%{transform:scale(1) rotate(0deg);opacity:1;}
+}
+
+#proposal{
+display:none;
+margin-top:20px;
+font-size:28px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px pink;}
+to{text-shadow:0 0 25px red;}
+}
+
+button.propose{
+padding:15px 25px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:#ff1744;
+color:white;
+margin-top:20px;
+}
+
+#fireworks{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1>❤️ A Small Surprise For You ❤️</h1>
+<button onclick="startLove()">Open My Heart</button>
+</div>
+
+<div id="main">
+
+<h1>Our Beautiful Moments 🌙</h1>
+
+<img src="/IMG_20260123_182357.jpg">
+<img src="/IMG20260123141104.jpg">
+<img src="/IMG20251206151930.jpg" onclick="startProposal()">
+
+<div id="typing"></div>
+
+<div id="ringBox">💍</div>
+
+<div id="proposal">
+Will You Be Mine Forever? ❤️
+</div>
+
+<button class="propose" onclick="playMusic()">Yes ❤️</button>
+
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="song" src="/2056-a03f-4765-af27-b914337dc55a.mp3"></audio>
+
+<script>
+let typingDiv=document.getElementById("typing");
+let proposal=document.getElementById("proposal");
+let intro=document.getElementById("intro");
+let main=document.getElementById("main");
+let ringBox=document.getElementById("ringBox");
+
+function startLove(){
+intro.style.display="none";
+main.style.display="block";
+}
+
+function startProposal(){
+
+let text="তুমি আমার জীবনে আসার পর থেকেই… জানি না কিভাবে, কিন্তু সবকিছু যেন অন্যরকম সুন্দর হয়ে গেছে।তোমার হাসি দেখলেই মনটা শান্ত হয়ে যায়, তোমার কণ্ঠস্বর শুনলেই দিনটা ভালো লাগে…আজ শুধু মন থেকে একটা কথাই বলতে চাই — আমি তোমাকে নিজের করে নিতে চাই, সারাজীবনের জন্য ❤️ ❤️";
+let i=0;
+
+document.body.style.background="#111";
+
+let typing=setInterval(()=>{
+typingDiv.innerHTML+=text.charAt(i);
+i++;
+if(i>=text.length){
+clearInterval(typing);
+
+ringBox.style.display="block";
+
+setTimeout(()=>{
+proposal.style.display="block";
+},2000);
+}
+},50);
+}
+
+function playMusic(){
+document.getElementById("song").play();
+startFireworks();
+}
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("3d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+setInterval(()=>{
+for(let i=0;i<30;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height/2,
+vx:(Math.random()-0.5)*4,
+vy:(Math.random()-0.5)*4,
+life:100
+});
+}
+},500);
+animate();
+}
+
+function animate(){
+requestAnimationFrame(animate);
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+
+if(p.life<=0){particles.splice(index,1);}
+});
+}
+</script>
+
+</body>
+</html></p>
+  <!-- Project -->
+  <script src="main.js"></script>
+</body>
+</html>
